@@ -19,8 +19,8 @@ export class MemberService {
 			// TODO: Authentication via TOKEN
 			return result;
 		} catch (err) {
-			console.log('Error on Service, model signup:', err);
-			throw new BadRequestException(err);
+			console.log('Error on service model signup:', err);
+			throw new BadRequestException(Message.USED_MEMBER_NICK_OR_PHONE);
 		}
 	}
 

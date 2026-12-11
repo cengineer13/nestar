@@ -11,26 +11,16 @@ export class MemberResolver {
 	@Mutation(() => Member)
 	@UsePipes(ValidationPipe) // Input MemberInput DTO ga mos bolishi kerak
 	public async signup(@Args('input') input: MemberInput): Promise<Member> {
-		try {
-			console.log('Mutation: signup');
-			console.log('input', input);
-			return this.memberService.signup(input);
-		} catch (err) {
-			console.log('Error on signup:', err);
-			throw new InternalServerErrorException(err);
-		}
+		console.log('Mutation: signup');
+		console.log('input', input);
+		return this.memberService.signup(input);
 	}
 
 	@Mutation(() => Member)
 	@UsePipes(ValidationPipe)
 	public async login(@Args('input') input: LoginInput): Promise<Member> {
-		try {
-			console.log('Mutation: login');
-			return this.memberService.login(input);
-		} catch (err) {
-			console.log('Error on login:', err);
-			throw new InternalServerErrorException(err);
-		}
+		console.log('Mutation: login');
+		return this.memberService.login(input);
 	}
 
 	@Mutation(() => String)
