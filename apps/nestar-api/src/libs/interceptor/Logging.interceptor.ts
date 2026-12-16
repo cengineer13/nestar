@@ -16,11 +16,11 @@ export class LoggingInterceptor implements NestInterceptor {
 		} else if (requestType === 'graphql') {
 			/** (1) Print Request */
 			const gqlContext = GqlExecutionContext.create(context);
+			console.log('gqlContext =>', gqlContext.getContext().req.body);
 			this.logger.log(`Request Type ${this.stringify(gqlContext.getContext().req.body)}`, 'REQUEST');
 
 			/** (2) Errors handling via GraphQL */
 			// Requestdan backenda muammo bolsa Graphql avtomatik handle ni ishga tushiraid
-
 			/** (3) No Errors, giving Response */
 			return next.handle().pipe(
 				tap((context) => {
