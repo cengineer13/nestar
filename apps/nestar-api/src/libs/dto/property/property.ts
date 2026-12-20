@@ -3,6 +3,7 @@ import { ObjectId } from 'mongoose';
 import { MemberAuthType, MemberStatus, MemberType } from '../../enums/member.enum';
 import { PropertyLocation, PropertyStatus, PropertyType } from '../../enums/property.enum';
 import { IsOptional } from 'class-validator';
+import { Member } from '../member/member';
 
 // Chiqib ketayotgan OUTPUTmalumotlar uchun
 @ObjectType()
@@ -78,4 +79,8 @@ export class Property {
 
 	@Field(() => Date)
 	updatedAt: Date;
+
+	/** From aggregations */
+	@Field(() => Member, { nullable: true })
+	memberData?: Member;
 }
