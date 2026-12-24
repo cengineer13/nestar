@@ -4,6 +4,7 @@ import { MemberAuthType, MemberStatus, MemberType } from '../../enums/member.enu
 import { PropertyLocation, PropertyStatus, PropertyType } from '../../enums/property.enum';
 import { IsOptional } from 'class-validator';
 import { Member, TotalCounter } from '../member/member';
+import { MeLiked } from '../like/like';
 
 // Chiqib ketayotgan OUTPUTmalumotlar uchun
 @ObjectType()
@@ -83,6 +84,9 @@ export class Property {
 	/** From aggregations */
 	@Field(() => Member, { nullable: true })
 	memberData?: Member;
+
+	@Field(() => [MeLiked], { nullable: true })
+	meLiked?: MeLiked[];
 }
 
 @ObjectType()
