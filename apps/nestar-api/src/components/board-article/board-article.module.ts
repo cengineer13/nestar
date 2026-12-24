@@ -6,6 +6,7 @@ import { ViewModule } from '../view/view.module';
 import { MemberModule } from '../member/member.module';
 import { BoardArticleService } from './board-article.service';
 import BoardArticleSchema from '../../schemas/BoardArticle.model';
+import { LikeModule } from '../like/like.module';
 
 @Module({
 	imports: [
@@ -18,6 +19,7 @@ import BoardArticleSchema from '../../schemas/BoardArticle.model';
 		AuthModule,
 		MemberModule,
 		ViewModule,
+		LikeModule,
 	],
 	providers: [BoardArticleResolver, BoardArticleService],
 	exports: [BoardArticleService],
