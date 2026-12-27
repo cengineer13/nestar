@@ -142,4 +142,12 @@ export const lookupFavorite = {
 		as: 'favoriteProperty.memberData',
 	},
 };
-// Ko'plikda meLiked
+
+export const lookupVisit = {
+	$lookup: {
+		from: 'members',
+		localField: 'visitedProperty.memberId',
+		foreignField: '_id',
+		as: 'visitedProperty.memberData',
+	},
+};
