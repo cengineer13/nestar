@@ -5,7 +5,12 @@ import { Follower, Followers, Following, Followings } from '../../libs/dto/follo
 import { MemberService } from '../member/member.service';
 import { Direction, Message } from '../../libs/enums/common.enum';
 import { FollowInquiry } from '../../libs/dto/follow/follow.input';
-import { lookupAuthMemberLiked, lookupFollowerData, lookupFollowingData } from '../../libs/config';
+import {
+	LookupAuthMemberFollowed,
+	lookupAuthMemberLiked,
+	lookupFollowerData,
+	lookupFollowingData,
+} from '../../libs/config';
 import { T } from '../../libs/types/common';
 
 @Injectable()
@@ -77,7 +82,11 @@ export class FollowService {
 							{ $limit: limit },
 							// meLiked
 							lookupAuthMemberLiked(memberId, '$followingId'),
-							// meFollowed
+							// Get my followings
+							LookupAuthMemberFollowed({
+								followerId: memberId,
+								followingId: '$followingId',
+							}),
 							lookupFollowingData,
 							{ $unwind: '$followingData' },
 						],
@@ -109,7 +118,11 @@ export class FollowService {
 							{ $limit: limit },
 							// meLiked
 							lookupAuthMemberLiked(memberId, '$followerId'),
-							// meFollowed
+							// meFollower Get my followers
+							LookupAuthMemberFollowed({
+								followerId: memberId,
+								followingId: '$followerId',
+							}),
 							lookupFollowerData,
 							{ $unwind: '$followerData' },
 						],
