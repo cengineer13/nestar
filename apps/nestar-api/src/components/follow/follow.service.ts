@@ -22,7 +22,6 @@ export class FollowService {
 		}
 
 		const targetMember = await this.memberService.getMember(null, followingId);
-		if (!targetMember) throw new InternalServerErrorException(Message.NO_DATA_FOUND);
 
 		const result = await this.registerSubscription(followerId, followingId);
 
